@@ -1210,14 +1210,6 @@ function renderFigmaDeliveryQueue() {
 }
 
 function switchTab(tabId) {
-    // Security check: Protect sensitive tabs with Manager PIN
-    if ((tabId === 'z-report' || tabId === 'history') && !window.isManagerUnlocked) {
-        window.requireManagerPin(() => {
-            window.switchTab(tabId);
-        }, tabId === 'z-report' ? 'Accès Rapport Z' : 'Accès Historique & Audit');
-        return;
-    }
-
     const sidebar = document.getElementById('sidebar');
     if (sidebar && window.innerWidth < 768) {
         sidebar.classList.add('-translate-x-full');
@@ -4018,6 +4010,9 @@ window.filterPOSBySearch = (query) => {
 let activeMenuSubTab = 'catalog'; // 'catalog' or 'inventory'
 
 async function loadMenuManager() {
+    if (!Array.isArray(menuItems) || menuItems.length === 0) {
+        menuItems = getClientMenuCatalog();
+    }
     const container = document.getElementById('menu-tab');
     if (!container) return;
     if (!hasInitializedMenuManager) {
@@ -6124,6 +6119,12 @@ window.setZReportQuickDate = function(period) {
 };
 
 window.executeDailyZClosure = function() {
+    if (window.requireManagerPin && !window.isManagerUnlocked) {
+        window.requireManagerPin(() => {
+            window.executeDailyZClosure();
+        }, 'Clôture de Caisse (Code PIN Requis)');
+        return;
+    }
     if (!zReportCurrentDate) return;
     const report = window.StitchDatabase.getZReportForDate(zReportCurrentDate);
     if (report.isClosed) {

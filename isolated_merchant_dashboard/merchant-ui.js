@@ -24,7 +24,7 @@
       if (button.dataset.tab === tabId) button.setAttribute('aria-current','page');
       else button.removeAttribute('aria-current');
     });
-    if (location.hash !== `#${tabId}`) history.replaceState(null,'',`#${tabId}`);
+    try { if (typeof window !== 'undefined' && window.history && window.history.replaceState && window.location && window.location.hash !== `#${tabId}`) window.history.replaceState(null,'',`#${tabId}`); } catch (_) {}
   };
   document.addEventListener('DOMContentLoaded', () => {
     window.switchTab(tabs.has(requestedTab) ? requestedTab : 'dashboard');

@@ -44,6 +44,26 @@ body.icons-pending .material-symbols-outlined {
     filter: saturate(1.08) contrast(1.04) brightness(1.08);
 }
 
+/* Keep the last part of the video crisp behind the controls. The controls use
+   solid translucent surfaces for contrast, without blurring the footage. */
+#hero-gradient-overlay {
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.02) 48%, rgba(0, 0, 0, 0.18) 100%) !important;
+}
+
+#hero-showcase > .px-4.relative,
+#hero-showcase #header-table-mode-row,
+#hero-showcase #header-delivery-mode-row,
+#hero-showcase .backdrop-blur-sm,
+#hero-showcase .backdrop-blur-md {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+
+#hero-showcase #search-input {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+
 .hero-minimal-copy #header-greeting {
     opacity: 0.86;
 }

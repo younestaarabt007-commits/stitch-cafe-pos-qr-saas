@@ -224,7 +224,7 @@
         background: #18110D !important;
       }
       :is(body.theme-gourmet, html.theme-gourmet, html[data-stitch-theme="gourmet"]) #hero-gradient-overlay {
-        background: linear-gradient(180deg, rgba(24, 17, 13, 0.22) 0%, rgba(38, 26, 20, 0.38) 100%) !important;
+        background: linear-gradient(180deg, rgba(24, 17, 13, 0.08) 0%, rgba(38, 26, 20, 0.18) 100%) !important;
       }
       :is(body.theme-gourmet, html.theme-gourmet, html[data-stitch-theme="gourmet"]) #theme-hero-banner #header-greeting {
         color: #FBBF24 !important;

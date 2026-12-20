@@ -55,6 +55,11 @@ body.icons-pending .material-symbols-outlined {
     background: transparent !important;
 }
 
+html body.theme-gourmet #hero-gradient-overlay,
+html[data-stitch-theme="gourmet"] body #hero-gradient-overlay {
+    background: transparent !important;
+}
+
 #hero-showcase > .px-4.relative,
 #hero-showcase #header-table-mode-row,
 #hero-showcase #header-delivery-mode-row,

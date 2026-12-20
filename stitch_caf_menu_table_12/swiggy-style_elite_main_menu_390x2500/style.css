@@ -57,6 +57,13 @@ body.icons-pending .material-symbols-outlined {
     height: 175px !important;
     bottom: auto !important;
     border-radius: 0 !important;
+    background-image: url('../assets/video/hero-poster.jpg') !important;
+    background-size: cover !important;
+    background-position: center !important;
+}
+
+#hero-bg-container video {
+    clip-path: inset(0 0 45% 0);
 }
 
 #hero-showcase > .px-4.relative {

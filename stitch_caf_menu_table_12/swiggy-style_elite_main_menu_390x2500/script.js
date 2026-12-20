@@ -2072,9 +2072,10 @@ const HERO_IMAGES = [
 function initHeroRotation() {
   const heroVideo = document.getElementById('menu-hero-video');
   if (heroVideo) {
-    const isPortrait = window.matchMedia('(max-aspect-ratio: 4/5)').matches || window.innerWidth < 768;
-    heroVideo.src = isPortrait ? '../assets/video/hero-mobile.mp4' : '../assets/video/hero-desktop.mp4';
-    heroVideo.poster = isPortrait ? '../assets/video/hero-poster-mobile.jpg' : '../assets/video/hero-poster.jpg';
+    // The mobile asset contains a baked-in blurred/cropped composition. Use the
+    // clean full-frame master at every viewport so the hero stays consistent.
+    heroVideo.src = '../assets/video/hero-desktop.mp4';
+    heroVideo.poster = '../assets/video/hero-poster.jpg';
     heroVideo.muted = true;
     heroVideo.loop = true;
     heroVideo.playsInline = true;

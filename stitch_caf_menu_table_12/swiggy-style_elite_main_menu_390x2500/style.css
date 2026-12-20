@@ -66,6 +66,18 @@ body.icons-pending .material-symbols-outlined {
     clip-path: inset(0 0 60% 0);
 }
 
+/* The gourmet theme sets a solid background with !important. Keep the sharp
+   poster visible behind the copy and controls instead of exposing that dark
+   fallback color. */
+html body.theme-gourmet #hero-bg-container,
+html[data-stitch-theme="gourmet"] body #hero-bg-container {
+    background-color: transparent !important;
+    background-image: url('../assets/video/hero-poster.jpg') !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+}
+
 #hero-showcase > .px-4.relative {
     background: transparent !important;
     border-radius: 0 0 2.5rem 2.5rem;

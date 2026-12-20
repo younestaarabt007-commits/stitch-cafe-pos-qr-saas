@@ -78,6 +78,14 @@ html[data-stitch-theme="gourmet"] body #hero-bg-container {
     background-repeat: no-repeat !important;
 }
 
+/* The supplied MP4 has a baked-in soft band near the lower frames. Keep the
+   gourmet hero on the sharp poster so it never flashes crisp and then turns
+   blurry when autoplay starts. */
+html body.theme-gourmet #hero-bg-container video,
+html[data-stitch-theme="gourmet"] body #hero-bg-container video {
+    display: none !important;
+}
+
 #hero-showcase > .px-4.relative {
     background: transparent !important;
     border-radius: 0 0 2.5rem 2.5rem;

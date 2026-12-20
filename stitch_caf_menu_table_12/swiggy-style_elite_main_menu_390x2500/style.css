@@ -49,7 +49,8 @@ body.icons-pending .material-symbols-outlined {
 #hero-showcase {
     background: transparent !important;
     box-shadow: none !important;
-    border-radius: 2.5rem !important;
+    /* Square top edge, rounded lower corners as in the original card. */
+    border-radius: 0 0 2.5rem 2.5rem !important;
     overflow: hidden !important;
 }
 

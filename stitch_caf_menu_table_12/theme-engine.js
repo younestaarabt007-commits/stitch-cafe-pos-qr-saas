@@ -75,17 +75,17 @@
         if (titleEl) titleEl.textContent = "Stitch Café · Menu Épuré";
         if (taglineEl) {
           taglineEl.textContent = "Dégustation sur place & sélection épurée du jour";
-          taglineEl.classList.remove('hidden');
+          taglineEl.classList.add('hidden');
         }
         if (videoEl) {
           try { videoEl.pause(); } catch (_) {}
         }
       } else if (theme === 'gourmet') {
-        if (greetingEl) greetingEl.innerHTML = '<span class="material-symbols-outlined text-[13px] text-amber-300">star</span><span>Collection Réserve Privée</span>';
-        if (titleEl) titleEl.textContent = "L'Atelier Stitch Roastery";
+        if (greetingEl) greetingEl.innerHTML = '<span class="material-symbols-outlined text-[13px] text-amber-300">star</span><span>Stitch Café</span>';
+        if (titleEl) titleEl.textContent = "Freshly made. Beautifully served.";
         if (taglineEl) {
-          taglineEl.textContent = "Grands crus d'origine pure, torréfaction lente & pâtisseries fines";
-          taglineEl.classList.remove('hidden');
+          taglineEl.textContent = "Coffee, brunch & pastry — made to linger.";
+          taglineEl.classList.add('hidden');
         }
         if (videoEl) {
           try { videoEl.play(); } catch (_) {}
@@ -95,7 +95,7 @@
         if (titleEl) titleEl.textContent = "Envies Fraîches & Street Food 🔥";
         if (taglineEl) {
           taglineEl.textContent = "Préparé à la minute · Photos XXL & Saveurs Croustillantes";
-          taglineEl.classList.remove('hidden');
+          taglineEl.classList.add('hidden');
         }
         if (videoEl) {
           try { videoEl.play(); } catch (_) {}
@@ -216,7 +216,7 @@
 
       /* THEME 2: GOURMET RESERVE ROASTERY HEADER */
       :is(body.theme-gourmet, html.theme-gourmet, html[data-stitch-theme="gourmet"]) header {
-        background: #18110D !important;
+        background: rgba(24, 17, 13, 0.34) !important;
         border-bottom: 2px solid rgba(217, 119, 6, 0.4) !important;
         box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45) !important;
       }
@@ -224,7 +224,7 @@
         background: #18110D !important;
       }
       :is(body.theme-gourmet, html.theme-gourmet, html[data-stitch-theme="gourmet"]) #hero-gradient-overlay {
-        background: linear-gradient(180deg, rgba(24, 17, 13, 0.94) 0%, rgba(38, 26, 20, 0.88) 100%) !important;
+        background: linear-gradient(180deg, rgba(24, 17, 13, 0.22) 0%, rgba(38, 26, 20, 0.38) 100%) !important;
       }
       :is(body.theme-gourmet, html.theme-gourmet, html[data-stitch-theme="gourmet"]) #theme-hero-banner #header-greeting {
         color: #FBBF24 !important;
@@ -263,15 +263,15 @@
 
       /* THEME 3: SWIGGY BOLD HIGH ENERGY HEADER */
       :is(body.theme-swiggy-bold, html.theme-swiggy-bold, html[data-stitch-theme="swiggy-bold"]) header {
-        background: linear-gradient(135deg, #FF5200 0%, #E11D48 60%, #F59E0B 100%) !important;
+        background: linear-gradient(135deg, rgba(255, 82, 0, 0.38) 0%, rgba(225, 29, 72, 0.34) 60%, rgba(245, 158, 11, 0.28) 100%) !important;
         border-bottom: none !important;
         box-shadow: 0 12px 35px rgba(255, 82, 0, 0.35) !important;
       }
       :is(body.theme-swiggy-bold, html.theme-swiggy-bold, html[data-stitch-theme="swiggy-bold"]) #hero-bg-container video {
-        opacity: 0.22 !important;
+        opacity: 0.82 !important;
       }
       :is(body.theme-swiggy-bold, html.theme-swiggy-bold, html[data-stitch-theme="swiggy-bold"]) #hero-gradient-overlay {
-        background: linear-gradient(135deg, rgba(255, 82, 0, 0.82) 0%, rgba(225, 29, 72, 0.82) 100%) !important;
+        background: linear-gradient(135deg, rgba(255, 82, 0, 0.18) 0%, rgba(225, 29, 72, 0.18) 100%) !important;
       }
       :is(body.theme-swiggy-bold, html.theme-swiggy-bold, html[data-stitch-theme="swiggy-bold"]) #theme-hero-banner #header-greeting {
         color: #FFFFFF !important;

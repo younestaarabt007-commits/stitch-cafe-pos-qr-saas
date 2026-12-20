@@ -194,6 +194,29 @@ const MAIN_CAT_LABELS = {
   pastry: { title: 'Pâtisseries & Boulangerie', kicker: 'Fait Maison Chaque Matin • 25 Douceurs' }
 };
 
+const MAIN_CAT_LANDING_META = {
+  all: { image: '../assets/video/hero-poster.jpg', description: 'Une carte généreuse, pensée pour chaque moment de la journée.', eyebrow: 'Stitch Café · La carte complète' },
+  brunch: { image: 'assets/categories/brunch.jpg', description: 'Œufs fermiers, toasts dorés et assiettes généreuses préparés à la minute.', eyebrow: 'Stitch Café · Du matin au midi' },
+  brew: { image: 'assets/categories/hot_drinks.jpg', description: 'Des cafés de spécialité et des infusions choisies pour ralentir le temps.', eyebrow: 'Stitch Café · Torréfaction & infusions' },
+  cold: { image: 'assets/categories/cold_drinks.jpg', description: 'Jus pressés, smoothies et créations glacées, mixés avec des fruits frais.', eyebrow: 'Stitch Café · Fraîcheur maison' },
+  pastry: { image: 'assets/categories/bakery.jpg', description: 'Pâtisseries délicates et pains artisanaux sortis du four chaque matin.', eyebrow: 'Stitch Café · Four & savoir-faire' }
+};
+
+const SUB_CAT_LANDING_IMAGES = {
+  breakfast: '../images/header images of sub catégorie/petit dejeuner header image .jpg',
+  toast: '../images/header images of sub catégorie/Toast sub header image .jpg',
+  fastfood: '../images/header images of sub catégorie/brunch header image.jpg',
+  black: '../images/header images of sub catégorie/black coffe header image.jpg',
+  latte: '../images/header images of sub catégorie/latté header image.jpg',
+  tea: '../images/header images of sub catégorie/Tea an infussion header image.jpg',
+  iced: '../images/header images of sub catégorie/cold drinke.jpg',
+  juice: '../images/header images of sub catégorie/juces header image.jpg',
+  smoothie: '../images/header images of sub catégorie/smoothies header image.jpg',
+  milkshake: '../images/header images of sub catégorie/milkshake header image.jpg',
+  sweet: '../images/header images of sub catégorie/sweet pastries header image.jpg',
+  bread: '../images/header images of sub catégorie/brunch header image.jpg'
+};
+
 function fetchBestsellers() {
   const menuData = (typeof window !== 'undefined' && Array.isArray(window.allMenuItems) && window.allMenuItems.length > 0)
     ? window.allMenuItems
@@ -207,7 +230,7 @@ function fetchBestsellers() {
   const params = new URLSearchParams(window.location.search);
   const initCat = params.get('cat') || 'all';
   const initSub = params.get('sub') || 'all';
-  window.selectTwoLevelCategory(initCat, initSub, Boolean(params.get('cat') || params.get('sub')));
+  window.selectTwoLevelCategory(initCat, initSub, Boolean(params.get('cat') || params.get('sub')), false);
 }
 
 function getGourmetCategoryMeta(item) {
@@ -803,9 +826,56 @@ function renderCategories() {
   }).join('');
 }
 
-window.selectTwoLevelCategory = function(mainCat = 'all', subCat = 'all', scrollIntoView = false) {
+function syncCategoryRoute(mainCat, subCat, replace = false) {
+  try {
+    const url = new URL(window.location.href);
+    if (mainCat === 'all' && subCat === 'all') {
+      url.searchParams.delete('cat');
+      url.searchParams.delete('sub');
+    } else {
+      url.searchParams.set('cat', mainCat);
+      if (subCat && subCat !== 'all') url.searchParams.set('sub', subCat);
+      else url.searchParams.delete('sub');
+    }
+    (replace ? window.history.replaceState : window.history.pushState).call(window.history, {}, '', url.toString());
+  } catch (_) {}
+}
+
+function renderCategoryLanding(mainCat, subCat, filtered) {
+  const landing = document.getElementById('category-landing');
+  const heroShowcase = document.getElementById('hero-showcase-carousel');
+  const discovery = document.getElementById('category-discovery');
+  const explore = document.getElementById('category-explore');
+  const isLanding = mainCat !== 'all' || subCat !== 'all';
+  [landing].forEach(el => el && el.classList.toggle('hidden', !isLanding));
+  [heroShowcase, discovery, explore].forEach(el => el && el.classList.toggle('category-home-hidden', isLanding));
+  if (!isLanding) return;
+
+  const subMeta = SUB_CAT_METADATA[subCat];
+  const mainMeta = MAIN_CAT_LANDING_META[mainCat] || MAIN_CAT_LANDING_META.all;
+  const title = subMeta ? subMeta.label : (MAIN_CAT_LABELS[mainCat] || MAIN_CAT_LABELS.all).title;
+  const image = SUB_CAT_LANDING_IMAGES[subCat] || mainMeta.image;
+  const description = subMeta
+    ? `Découvrez ${subMeta.label.toLowerCase()}, sélectionné avec soin et préparé à la minute dans notre cuisine.`
+    : mainMeta.description;
+  const eyebrow = subMeta ? `Stitch Café · ${MAIN_CAT_LABELS[mainCat]?.title || 'Sélection'}` : mainMeta.eyebrow;
+  const imageEl = document.getElementById('category-landing-image');
+  if (imageEl) { imageEl.src = image; imageEl.alt = title; }
+  const titleEl = document.getElementById('category-landing-title');
+  const descEl = document.getElementById('category-landing-description');
+  const eyebrowEl = document.getElementById('category-landing-eyebrow');
+  const countEl = document.getElementById('category-landing-count');
+  if (titleEl) titleEl.textContent = title;
+  if (descEl) descEl.textContent = description;
+  if (eyebrowEl) eyebrowEl.textContent = eyebrow;
+  if (countEl) countEl.textContent = `${filtered.length} création${filtered.length === 1 ? '' : 's'}`;
+}
+
+window.selectTwoLevelCategory = function(mainCat = 'all', subCat = 'all', scrollIntoView = false, updateRoute = true) {
   activeMainCat = mainCat || 'all';
   activeSubCat = subCat || 'all';
+
+  if (updateRoute) syncCategoryRoute(activeMainCat, activeSubCat);
 
   const sourceItems = (typeof window !== 'undefined' && Array.isArray(window.allMenuItems) && window.allMenuItems.length > 0) ? window.allMenuItems : ((typeof allMenuItems !== 'undefined' && Array.isArray(allMenuItems) && allMenuItems.length > 0) ? allMenuItems : (bestsellers || []));
   let filtered = sourceItems;
@@ -873,14 +943,22 @@ window.selectTwoLevelCategory = function(mainCat = 'all', subCat = 'all', scroll
 
   renderCategories();
   renderBestsellers(filtered);
+  renderCategoryLanding(activeMainCat, activeSubCat, filtered);
 
   if (scrollIntoView) {
-    const anchor = document.getElementById('menu-sticky-anchor') || document.getElementById('luxury-sticky-nav');
+    const anchor = (activeMainCat !== 'all' || activeSubCat !== 'all')
+      ? document.getElementById('category-landing')
+      : (document.getElementById('menu-sticky-anchor') || document.getElementById('luxury-sticky-nav'));
     if (anchor) {
       anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   }
 };
+
+window.addEventListener('popstate', () => {
+  const params = new URLSearchParams(window.location.search);
+  window.selectTwoLevelCategory(params.get('cat') || 'all', params.get('sub') || 'all', true, false);
+});
 
 function getCategoryIcon(cat) {
   const icons = {

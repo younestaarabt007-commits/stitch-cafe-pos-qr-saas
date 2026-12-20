@@ -39,6 +39,84 @@ body.icons-pending .material-symbols-outlined {
     scrollbar-width: none;
 }
 
+/* Editorial category landing view and lighter cinematic hero */
+#hero-bg-container video {
+    filter: saturate(1.08) contrast(1.04) brightness(1.08);
+}
+
+.hero-minimal-copy #header-greeting {
+    opacity: 0.86;
+}
+
+#theme-hero-banner.hero-minimal-copy #header-main-title {
+    max-width: 19rem;
+    font-size: 1.45rem !important;
+    line-height: 1.12 !important;
+}
+
+.category-home-hidden {
+    display: none !important;
+}
+
+#category-landing {
+    animation: categoryLandingIn 0.45s ease both;
+}
+
+.category-landing-shell {
+    isolation: isolate;
+    background: #2b1910;
+}
+
+.category-landing-shell::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: inherit;
+    z-index: 4;
+}
+
+.category-landing-scrim {
+    background:
+        linear-gradient(90deg, rgba(20, 10, 6, 0.94) 0%, rgba(20, 10, 6, 0.67) 42%, rgba(20, 10, 6, 0.12) 100%),
+        linear-gradient(0deg, rgba(20, 10, 6, 0.76) 0%, transparent 58%);
+    z-index: 1;
+}
+
+.category-landing-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    border: 1px solid rgba(255, 209, 128, 0.35);
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 0.45rem 0.75rem;
+    color: #ffd180;
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    backdrop-filter: blur(10px);
+}
+
+.category-landing-back {
+    white-space: nowrap;
+}
+
+@keyframes categoryLandingIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 480px) {
+    .category-landing-scrim {
+        background:
+            linear-gradient(90deg, rgba(20, 10, 6, 0.95) 0%, rgba(20, 10, 6, 0.72) 68%, rgba(20, 10, 6, 0.2) 100%),
+            linear-gradient(0deg, rgba(20, 10, 6, 0.78) 0%, transparent 64%);
+    }
+}
+
 /* Hero Carousel High-Spec Motion */
 #hero-carousel .flex {
     scroll-behavior: smooth;

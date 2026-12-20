@@ -47,15 +47,15 @@ body.icons-pending .material-symbols-outlined {
 /* Keep the last part of the video crisp behind the controls. The controls use
    solid translucent surfaces for contrast, without blurring the footage. */
 #hero-showcase {
-    background: #1b110c !important;
+    background: transparent !important;
     box-shadow: none !important;
 }
 
-/* The source video has a deliberately soft lower band. Keep it behind the
-   sharp editorial header only; the controls live on a clean solid panel. */
+/* Use the sharp poster as the full hero canvas and keep the moving video as a
+   crisp upper layer. This avoids the source video's baked-in soft lower band. */
 #hero-bg-container {
-    height: 175px !important;
-    bottom: auto !important;
+    height: 100% !important;
+    bottom: 0 !important;
     border-radius: 0 !important;
     background-image: url('../assets/video/hero-poster.jpg') !important;
     background-size: cover !important;
@@ -63,7 +63,7 @@ body.icons-pending .material-symbols-outlined {
 }
 
 #hero-bg-container video {
-    clip-path: inset(0 0 45% 0);
+    clip-path: inset(0 0 60% 0);
 }
 
 #hero-showcase > .px-4.relative {

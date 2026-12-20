@@ -60,7 +60,7 @@ body.icons-pending .material-symbols-outlined {
 }
 
 #hero-showcase > .px-4.relative {
-    background: #1b110c !important;
+    background: transparent !important;
     border-radius: 0 0 2.5rem 2.5rem;
     padding-bottom: 1rem;
 }

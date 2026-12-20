@@ -49,6 +49,8 @@ body.icons-pending .material-symbols-outlined {
 #hero-showcase {
     background: transparent !important;
     box-shadow: none !important;
+    border-radius: 2.5rem !important;
+    overflow: hidden !important;
 }
 
 /* Use the clean desktop master video across the whole hero. The mobile source
@@ -56,7 +58,7 @@ body.icons-pending .material-symbols-outlined {
 #hero-bg-container {
     height: 100% !important;
     bottom: 0 !important;
-    border-radius: 0 !important;
+    border-radius: inherit !important;
     background-image: url('../assets/video/hero-poster.jpg') !important;
     background-size: cover !important;
     background-position: center !important;
@@ -93,7 +95,7 @@ html[data-stitch-theme="swiggy-bold"] body #hero-bg-container video {
 
 #hero-showcase > .px-4.relative {
     background: transparent !important;
-    border-radius: 0 0 2.5rem 2.5rem;
+    border-radius: 0 !important;
     padding-bottom: 1rem;
 }
 

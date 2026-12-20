@@ -46,8 +46,13 @@ body.icons-pending .material-symbols-outlined {
 
 /* Keep the last part of the video crisp behind the controls. The controls use
    solid translucent surfaces for contrast, without blurring the footage. */
+#hero-showcase {
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
 #hero-gradient-overlay {
-    background: linear-gradient(180deg, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.02) 48%, rgba(0, 0, 0, 0.18) 100%) !important;
+    background: transparent !important;
 }
 
 #hero-showcase > .px-4.relative,

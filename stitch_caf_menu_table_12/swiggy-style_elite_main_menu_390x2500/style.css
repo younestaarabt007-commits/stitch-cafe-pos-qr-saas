@@ -47,8 +47,22 @@ body.icons-pending .material-symbols-outlined {
 /* Keep the last part of the video crisp behind the controls. The controls use
    solid translucent surfaces for contrast, without blurring the footage. */
 #hero-showcase {
-    background: transparent !important;
+    background: #1b110c !important;
     box-shadow: none !important;
+}
+
+/* The source video has a deliberately soft lower band. Keep it behind the
+   sharp editorial header only; the controls live on a clean solid panel. */
+#hero-bg-container {
+    height: 175px !important;
+    bottom: auto !important;
+    border-radius: 0 !important;
+}
+
+#hero-showcase > .px-4.relative {
+    background: #1b110c !important;
+    border-radius: 0 0 2.5rem 2.5rem;
+    padding-bottom: 1rem;
 }
 
 #hero-gradient-overlay {

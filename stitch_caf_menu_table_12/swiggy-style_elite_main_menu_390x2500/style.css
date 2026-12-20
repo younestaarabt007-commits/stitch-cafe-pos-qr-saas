@@ -51,8 +51,8 @@ body.icons-pending .material-symbols-outlined {
     box-shadow: none !important;
 }
 
-/* Use the sharp poster as the full hero canvas and keep the moving video as a
-   crisp upper layer. This avoids the source video's baked-in soft lower band. */
+/* Use the clean desktop master video across the whole hero. The mobile source
+   contains a baked-in blurred lower section, so it is never selected here. */
 #hero-bg-container {
     height: 100% !important;
     bottom: 0 !important;
@@ -63,7 +63,9 @@ body.icons-pending .material-symbols-outlined {
 }
 
 #hero-bg-container video {
-    clip-path: inset(0 0 60% 0);
+    display: block !important;
+    clip-path: none !important;
+    opacity: 1 !important;
 }
 
 /* The gourmet theme sets a solid background with !important. Keep the sharp
@@ -78,12 +80,15 @@ html[data-stitch-theme="gourmet"] body #hero-bg-container {
     background-repeat: no-repeat !important;
 }
 
-/* The supplied MP4 has a baked-in soft band near the lower frames. Keep the
-   gourmet hero on the sharp poster so it never flashes crisp and then turns
-   blurry when autoplay starts. */
+/* Both visible themes use the full clean video rather than the broken mobile
+   variant. */
 html body.theme-gourmet #hero-bg-container video,
-html[data-stitch-theme="gourmet"] body #hero-bg-container video {
-    display: none !important;
+html[data-stitch-theme="gourmet"] body #hero-bg-container video,
+html body.theme-swiggy-bold #hero-bg-container video,
+html[data-stitch-theme="swiggy-bold"] body #hero-bg-container video {
+    display: block !important;
+    clip-path: none !important;
+    opacity: 1 !important;
 }
 
 #hero-showcase > .px-4.relative {

@@ -70,6 +70,10 @@
       const taglineEl = document.getElementById('header-theme-tagline');
       const videoEl = document.getElementById('menu-hero-video');
 
+      // Gourmet uses the greeting as the complete editorial headline; keep the
+      // extra title hidden there while restoring it for the other themes.
+      if (titleEl) titleEl.classList.toggle('hidden', theme === 'gourmet');
+
       if (theme === 'classic') {
         if (greetingEl) greetingEl.innerHTML = '<span class="material-symbols-outlined text-[13px] text-gray-400">local_cafe</span><span>Torréfaction Artisanale</span>';
         if (titleEl) titleEl.textContent = "Stitch Café · Menu Épuré";
@@ -239,6 +243,9 @@
         line-height: 1.2 !important;
         text-shadow: 0 2px 10px rgba(0,0,0,0.5) !important;
       }
+      :is(body.theme-gourmet, html.theme-gourmet, html[data-stitch-theme="gourmet"]) #theme-hero-banner {
+        padding-bottom: 0.35rem !important;
+      }
       :is(body.theme-gourmet, html.theme-gourmet, html[data-stitch-theme="gourmet"]) #theme-hero-banner #header-theme-tagline {
         color: #D1B89D !important;
         font-style: italic !important;
@@ -284,9 +291,11 @@
       }
       :is(body.theme-swiggy-bold, html.theme-swiggy-bold, html[data-stitch-theme="swiggy-bold"]) #theme-hero-banner #header-main-title {
         color: #FFFFFF !important;
-        font-family: 'Plus Jakarta Sans', sans-serif !important;
-        font-weight: 900 !important;
+        font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif !important;
+        font-weight: 800 !important;
         font-size: 1.65rem !important;
+        letter-spacing: -0.025em !important;
+        line-height: 1.08 !important;
         text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25) !important;
       }
       :is(body.theme-swiggy-bold, html.theme-swiggy-bold, html[data-stitch-theme="swiggy-bold"]) #theme-hero-banner #header-theme-tagline {

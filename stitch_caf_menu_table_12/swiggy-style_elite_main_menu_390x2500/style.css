@@ -83,6 +83,26 @@ html[data-stitch-theme="gourmet"] body #hero-bg-container {
     background-repeat: no-repeat !important;
 }
 
+/* Gourmet keeps the search field light and transparent over the video. */
+html body.theme-gourmet #search-input,
+html[data-stitch-theme="gourmet"] body #search-input {
+    background-color: transparent !important;
+    border: 1px solid rgba(255, 255, 255, 0.48) !important;
+    color: #fff !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.16) !important;
+}
+
+html body.theme-gourmet #search-input::placeholder,
+html[data-stitch-theme="gourmet"] body #search-input::placeholder {
+    color: rgba(255, 255, 255, 0.78) !important;
+}
+
+html body.theme-gourmet #search-input:focus,
+html[data-stitch-theme="gourmet"] body #search-input:focus {
+    background-color: transparent !important;
+    border-color: rgba(255, 255, 255, 0.82) !important;
+}
+
 /* Both visible themes use the full clean video rather than the broken mobile
    variant. */
 html body.theme-gourmet #hero-bg-container video,

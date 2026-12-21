@@ -103,6 +103,12 @@ html[data-stitch-theme="gourmet"] body #search-input:focus {
     border-color: rgba(255, 255, 255, 0.82) !important;
 }
 
+/* Keep Gourmet's hero as tall as it was before the headline was hidden. */
+html body.theme-gourmet #hero-showcase,
+html[data-stitch-theme="gourmet"] body #hero-showcase {
+    min-height: 330px !important;
+}
+
 /* Both visible themes use the full clean video rather than the broken mobile
    variant. */
 html body.theme-gourmet #hero-bg-container video,

@@ -92,7 +92,7 @@
         }
       } else if (theme === 'swiggy-bold') {
         if (greetingEl) greetingEl.innerHTML = '<span class="animate-pulse">⚡</span><span>EN DIRECT DE LA CUISINE</span>';
-        if (titleEl) titleEl.textContent = "Envies Fraîches & Street Food 🔥";
+        if (titleEl) titleEl.textContent = "Envies Fraîches & Street Food";
         if (taglineEl) {
           taglineEl.textContent = "Préparé à la minute · Photos XXL & Saveurs Croustillantes";
           taglineEl.classList.add('hidden');
